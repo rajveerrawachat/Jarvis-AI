@@ -21,11 +21,10 @@ class ToolCatalog:
             PasswordTool.name: PasswordTool(),
             HashTool.name: HashTool(),
             SystemTool.name: SystemTool(),
-            # FileTool is checked before ClipboardTool: FileTool's keywords
-            # are longer, more specific phrases ("copy file", "move file"),
-            # while ClipboardTool matches on bare "copy". Checking the more
-            # specific tool first stops e.g. "copy file a.txt b.txt" from
-            # being swallowed by Clipboard's "copy" keyword.
+            # Dict order no longer affects routing - ToolManager resolves
+            # a tool via CommandParser's parsed resource, not by scanning
+            # this dict in order. Order here only affects list_tools()
+            # display order.
             FileTool.name: FileTool(),
             ClipboardTool.name: ClipboardTool(),
         }

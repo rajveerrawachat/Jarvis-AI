@@ -1,53 +1,68 @@
+from core.command_parser import CommandParser
 from tools.core.catalog import ToolCatalog
-from tools.core.intent import looks_like_command
 
 
 class ToolManager:
+    """
+    Routes user input to a tool via JCL (CommandParser) - one unified
+    path for every tool, replacing the old per-tool keyword scan.
+    """
+
+    # Maps a parsed command's resource to the owning tool's .name.
+    # "file" and "folder" both resolve to FileTool, which handles
+    # both resource types.
+    RESOURCE_TOOL_MAP = {
+        "file": "File",
+        "folder": "File",
+        "time": "Time",
+        "system": "System",
+        "uuid": "UUID",
+        "password": "Password Generator",
+        "hash": "Hash Generator",
+        "clipboard": "Clipboard",
+    }
+
     def __init__(self):
         self.catalog = ToolCatalog()
 
     def process(self, text: str):
         """
-        Try every enabled tool until one claims the request.
+        Route input to a tool, or (None, None) to fall through to
+        conversation (memory/LLM).
+
+        Calculator is special-cased outside JCL: arithmetic
+        expressions like "12 * (4 + 1)" don't fit the
+        <action> <resource> [arguments] shape JCL parses, and
+        Calculator's own can_handle() is already a strict,
+        false-positive-safe check (the whole input must consist only
+        of digits/operators), so it's checked first as a fast path.
+
+        Every other tool is reached exclusively through
+        CommandParser: an alias, full JCL grammar, or a registered
+        direct-command phrase. If none of those match, the input
+        falls through to conversation rather than being guessed at
+        via loose keyword matching - this is what stops something
+        like "how to copy string to word" from being misrouted into
+        Clipboard.
         """
 
-        # Parse the shape of the input first: only text that actually
-        # looks like a command is offered to tools at all. Questions
-        # and statements skip tool routing entirely and fall through
-        # to conversation, even if they happen to mention a keyword.
-        if not looks_like_command(text):
+        calculator = self.catalog.get("Calculator")
+
+        if calculator and calculator.enabled and calculator.can_handle(text):
+            return calculator, calculator.execute(text)
+
+        parsed = CommandParser.parse(text)
+
+        if parsed is None:
             return None, None
 
-        for tool in self.catalog.all():
+        tool_name = self.RESOURCE_TOOL_MAP.get(parsed.resource)
+        tool = self.catalog.get(tool_name) if tool_name else None
 
-            if not tool.enabled:
-                continue
+        if tool is None or not tool.enabled:
+            return None, None
 
-            handled = tool.can_handle(text)
-
-            # Uncomment while debugging routing issues.
-            # print(f"[ToolManager] {tool.name}: {handled}")
-
-            if handled:
-                response = tool.execute(text)
-                return tool, response
-
-        return None, None
+        return tool, tool.execute(text)
 
     def list_tools(self):
         return self.catalog.all()
-
-    # def debug(self, text: str):
-    #     """
-    #     Shows which tools match a given command.
-    #     Useful for debugging routing problems.
-    #     """
-
-    #     print(f"\nInput: {text}\n")
-
-    #     for tool in self.catalog.all():
-    #         print(
-    #             f"{tool.name:<15} "
-    #             f"{'Enabled' if tool.enabled else 'Disabled':<10} "
-    #             f"Match = {tool.can_handle(text)}"
-    #         )
