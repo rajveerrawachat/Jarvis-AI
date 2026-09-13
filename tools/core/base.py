@@ -1,3 +1,4 @@
+import re
 from abc import ABC, abstractmethod
 
 
@@ -17,11 +18,16 @@ class BaseTool(ABC):
     def can_handle(self, text: str) -> bool:
         """
         Default keyword matching.
+
+        Matches on whole words/phrases only (word-boundary regex),
+        not raw substrings. This stops keywords from firing inside
+        unrelated words, e.g. Time's "day" matching inside "birthday"
+        or "today", or System's "os" matching inside "almost".
         """
         text = text.lower()
 
         return any(
-            keyword in text
+            re.search(rf"\b{re.escape(keyword)}\b", text)
             for keyword in self.keywords
         )
 

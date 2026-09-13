@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050912" />
+    <title>JARVIS // Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <main class="app-shell">
+      <aside class="side-rail" aria-label="Primary navigation">
+        <button class="mark" aria-label="Jarvis home"><span></span><i></i></button>
+        <nav id="primary-nav" class="nav-list"></nav>
+        <p class="rail-note">OBSERVE<br />UNDERSTAND<br />ASSIST<br />EVOLVE</p>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div class="brand">JARVIS<span class="brand-dot">.</span></div>
+          <div class="system-state"><span></span> SYSTEM ONLINE</div>
+          <time id="clock" class="clock"></time>
+        </header>
+
+        <div class="dashboard">
+          <section class="command-deck" aria-labelledby="deck-title">
+            <div class="deck-meta left-meta"><span>LISTENING</span><span>REASONING</span><span>CONNECTED</span></div>
+            <div class="deck-meta right-meta"><span id="mode-label">LOCAL INTELLIGENCE</span><span>PRIVATE · RESPONSIVE</span></div>
+            <div class="scanner-line" aria-hidden="true"></div>
+
+            <div class="reactor-wrap" aria-label="Jarvis core active">
+              <div class="orbit orbit-1"></div><div class="orbit orbit-2"></div><div class="orbit orbit-3"></div>
+              <div class="dash-ring"></div>
+              <div class="core">
+                <div class="core-grid"></div>
+                <div class="core-light"></div>
+                <div class="core-label">J<br />A<br />R<br />V<br />I<br />S</div>
+              </div>
+              <span class="tick top"></span><span class="tick right"></span><span class="tick bottom"></span><span class="tick left"></span>
+            </div>
+
+            <div class="focus-copy">
+              <p id="deck-title">Awaiting your command</p>
+              <span class="accent-line"></span>
+            </div>
+          </section>
+
+          <aside class="telemetry" aria-label="Live system telemetry">
+            <div id="telemetry-cards" class="telemetry-stack"></div>
+            <section class="network-map">
+              <div class="map-grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="node-status"><p>LOCAL<span></span></p><p>CLOUD SYNC<span></span></p><p>AI MODELS<span></span></p><p>AUTOMATIONS<span></span></p></div>
+            </section>
+          </aside>
+        </div>
+
+        <section class="composer-region" aria-label="Command controls">
+          <form id="command-form" class="command-form">
+            <span class="wave-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <label class="sr-only" for="command-input">Message Jarvis</label>
+            <input id="command-input" autocomplete="off" placeholder="Ask Jarvis anything…" />
+            <button class="send-button" type="submit" aria-label="Send command">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 3 16 9-16 9 3-9-3-9Zm3.7 9H17" /></svg>
+            </button>
+          </form>
+          <div id="quick-actions" class="quick-actions" aria-label="Quick actions"></div>
+          <div id="activity-log" class="activity-log" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

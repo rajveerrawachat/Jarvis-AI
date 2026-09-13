@@ -59,7 +59,7 @@ class FileTool(BaseTool):
 
         # Rename File
         "rename file",
-        "ren"
+        "ren",
 
         # Copy File
         "copy file",

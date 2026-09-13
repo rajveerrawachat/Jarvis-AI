@@ -1,26 +1,72 @@
-# Python-generated files
+# ==============================
+# Python
+# ==============================
+
 __pycache__/
 *.py[oc]
+*.pyo
 build/
 dist/
 wheels/
-*.egg-info
+*.egg-info/
 
-# Virtual environments
+# ==============================
+# Virtual Environments
+# ==============================
+
 .venv/
+venv/
+env/
 
-# Environment variables
+# ==============================
+# Environment Variables / Secrets
+# ==============================
+
 .env
 .env.*
 
+# ==============================
+# Testing / Tool Caches
+# ==============================
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# ==============================
 # IDE
+# ==============================
+
 .vscode/
 .idea/
 
+# ==============================
 # Logs
+# ==============================
+
 logs/
 *.log
 
+# ==============================
 # OS
+# ==============================
+
 .DS_Store
 Thumbs.db
+
+# ==============================
+# AI / Local Tool Configuration
+# ==============================
+
+.claude/settings.local.json
+.mcp.json
+.codex/config.toml
+.codex/hooks.json
+.opencode/plugins/october-bus.js
+opencode.json
+.cursor/mcp.json
+.cursor/cli.json
+.gemini/settings.json

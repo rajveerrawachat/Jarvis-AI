@@ -21,8 +21,13 @@ class ToolCatalog:
             PasswordTool.name: PasswordTool(),
             HashTool.name: HashTool(),
             SystemTool.name: SystemTool(),
-            ClipboardTool.name: ClipboardTool(),
+            # FileTool is checked before ClipboardTool: FileTool's keywords
+            # are longer, more specific phrases ("copy file", "move file"),
+            # while ClipboardTool matches on bare "copy". Checking the more
+            # specific tool first stops e.g. "copy file a.txt b.txt" from
+            # being swallowed by Clipboard's "copy" keyword.
             FileTool.name: FileTool(),
+            ClipboardTool.name: ClipboardTool(),
         }
 
     def all(self):

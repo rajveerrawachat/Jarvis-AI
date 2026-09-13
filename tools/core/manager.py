@@ -1,4 +1,5 @@
 from tools.core.catalog import ToolCatalog
+from tools.core.intent import looks_like_command
 
 
 class ToolManager:
@@ -9,6 +10,13 @@ class ToolManager:
         """
         Try every enabled tool until one claims the request.
         """
+
+        # Parse the shape of the input first: only text that actually
+        # looks like a command is offered to tools at all. Questions
+        # and statements skip tool routing entirely and fall through
+        # to conversation, even if they happen to mention a keyword.
+        if not looks_like_command(text):
+            return None, None
 
         for tool in self.catalog.all():
 
