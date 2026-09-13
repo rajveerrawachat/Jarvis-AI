@@ -70,3 +70,4 @@ opencode.json
 .cursor/mcp.json
 .cursor/cli.json
 .gemini/settings.json
+.grok/config.toml
